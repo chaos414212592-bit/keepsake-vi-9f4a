@@ -1,0 +1,1434 @@
+/* ==========================================================================
+   六周年回忆手册 · Six Years of Us — Editorial Photobook Design System
+   ========================================================================== */
+
+:root {
+  /* Warm Archival Color System (HSL) */
+  --bg-desk: hsl(33, 24%, 91%);
+  --bg-desk-deep: hsl(30, 20%, 86%);
+  --bg-page: hsl(38, 42%, 97%);
+  --bg-page-warm: hsl(35, 34%, 95%);
+  --bg-mat: hsl(40, 50%, 99%);
+  --bg-toolbar: hsla(38, 38%, 97%, 0.88);
+
+  --ink-primary: hsl(22, 22%, 17%);
+  --ink-secondary: hsl(24, 14%, 38%);
+  --ink-muted: hsl(26, 11%, 54%);
+
+  --accent-seal: hsl(10, 48%, 44%);
+  --accent-seal-hover: hsl(10, 52%, 38%);
+  --accent-seal-soft: hsla(10, 48%, 44%, 0.09);
+  --accent-gold: hsl(35, 36%, 68%);
+  --border-hairline: hsla(32, 28%, 66%, 0.42);
+  --border-strong: hsla(30, 24%, 56%, 0.48);
+
+  /* Typography */
+  --font-serif: "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+
+  /* Elevation & Transitions */
+  --shadow-book:
+    0 28px 65px -16px hsla(22, 30%, 16%, 0.20),
+    0 8px 22px -6px hsla(22, 25%, 16%, 0.10),
+    0 0 0 1px hsla(30, 25%, 62%, 0.38);
+  --shadow-photo:
+    0 8px 24px -8px hsla(22, 28%, 16%, 0.16),
+    0 2px 6px -1px hsla(22, 22%, 16%, 0.07);
+  --shadow-photo-hover:
+    0 16px 34px -10px hsla(22, 30%, 16%, 0.24),
+    0 4px 10px -2px hsla(22, 22%, 16%, 0.10);
+
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-desk);
+  background-image:
+    radial-gradient(ellipse at 18% 12%, hsla(38, 60%, 98%, 0.75) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 88%, hsla(25, 32%, 82%, 0.65) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Tactile Archival Paper Grain Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Top Editorial Navigation & Action Header
+   ========================================================================== */
+
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-toolbar);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 0.65rem 1.25rem;
+}
+
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.wax-monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-seal);
+  color: #FBF8F3;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 2px hsla(38, 42%, 97%, 0.28), 0 2px 6px hsla(10, 48%, 30%, 0.25);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-title-main {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+}
+
+/* Mode Switcher Tabs */
+.mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  background: hsla(32, 24%, 86%, 0.6);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+}
+
+.mode-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-out-quart);
+  white-space: nowrap;
+}
+
+.mode-tab:hover {
+  color: var(--ink-primary);
+}
+
+.mode-tab.active {
+  background: var(--bg-mat);
+  color: var(--accent-seal);
+  font-weight: 600;
+  box-shadow: 0 1px 4px hsla(22, 25%, 16%, 0.1);
+}
+
+/* Action Buttons */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-mat);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.38rem 0.78rem;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s var(--ease-out-quart);
+  white-space: nowrap;
+}
+
+.btn-action:hover {
+  border-color: var(--accent-seal);
+  color: var(--accent-seal);
+  transform: translateY(-1px);
+}
+
+.btn-action.active-edit {
+  background: var(--accent-seal-soft);
+  border-color: var(--accent-seal);
+  color: var(--accent-seal);
+  font-weight: 600;
+}
+
+.btn-action.btn-primary {
+  background: var(--accent-seal);
+  border-color: var(--accent-seal);
+  color: #FBF8F3;
+}
+
+.btn-action.btn-primary:hover {
+  background: var(--accent-seal-hover);
+  border-color: var(--accent-seal-hover);
+  color: #FFFFFF;
+}
+
+/* Edit Mode Banner */
+.edit-banner {
+  display: none;
+  background: hsla(38, 55%, 94%, 0.96);
+  border-bottom: 1px solid var(--accent-gold);
+  padding: 0.45rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+body.is-editing .edit-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-text-link {
+  background: none;
+  border: none;
+  color: var(--accent-seal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+body.is-editing [data-editable] {
+  outline: 1px dashed hsla(10, 48%, 44%, 0.45);
+  outline-offset: 3px;
+  border-radius: 3px;
+  cursor: text;
+  transition: background-color 0.15s ease;
+}
+
+body.is-editing [data-editable]:focus {
+  outline: 2px solid var(--accent-seal);
+  background-color: hsla(40, 80%, 99%, 0.9);
+}
+
+/* ==========================================================================
+   Main Stage & Hardcover Open-Book Spread Container
+   ========================================================================== */
+
+.book-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Book Outer Hardcover Linen Frame */
+.book-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hardcover-frame {
+  width: 100%;
+  background: linear-gradient(145deg, hsl(30, 20%, 82%), hsl(28, 18%, 76%));
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-book);
+  position: relative;
+}
+
+/* Page Stack Edges Effect */
+.pages-stack {
+  background: var(--bg-page);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1px hsla(32, 28%, 72%, 0.5),
+    3px 0 0 -1px #F4EFE6,
+    5px 0 0 -2px #E6DEC8;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Center Book Gutter Spine Shadow (Desktop 2-page view) */
+.pages-stack::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 56px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 10;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsla(24, 24%, 20%, 0.035) 38%,
+    hsla(24, 28%, 16%, 0.11) 50%,
+    hsla(40, 50%, 99%, 0.55) 53%,
+    hsla(24, 24%, 20%, 0.025) 64%,
+    transparent 100%
+  );
+}
+
+/* Individual Spread */
+.book-spread {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  min-height: 630px;
+  background: var(--bg-page);
+  animation: spreadFadeIn 0.42s var(--ease-out-quart);
+}
+
+.book-spread.active {
+  display: grid;
+}
+
+@keyframes spreadFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Left & Right Pages */
+.book-page {
+  padding: 2.2rem 2.4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  min-width: 0;
+}
+
+.book-page.page-left {
+  background: linear-gradient(90deg, var(--bg-page) 88%, hsl(36, 30%, 95%) 100%);
+  border-right: 1px solid hsla(30, 22%, 68%, 0.28);
+}
+
+.book-page.page-right {
+  background: linear-gradient(270deg, var(--bg-page) 88%, hsl(36, 30%, 95%) 100%);
+}
+
+.book-page.page-tinted {
+  background: var(--bg-page-warm);
+}
+
+/* Page Running Header & Folio Number */
+.page-running-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.page-folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  padding-top: 0.85rem;
+  margin-top: 1rem;
+  border-top: 1px solid hsla(32, 28%, 72%, 0.26);
+}
+
+/* ==========================================================================
+   Editorial Typography Elements inside Pages
+   ========================================================================== */
+
+.chapter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-seal);
+  margin-bottom: 0.45rem;
+}
+
+.chapter-tag::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: var(--accent-seal);
+}
+
+.spread-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: 0.05em;
+  color: var(--ink-primary);
+  margin: 0 0 0.65rem;
+}
+
+.cover-main-title {
+  font-family: var(--font-serif);
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  margin: 0.35rem 0 0.65rem;
+}
+
+.spread-prose {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  line-height: 1.82;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Cover Page Milestones & Ornamental Seal */
+.cover-frontispiece {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.75rem 0.4rem;
+}
+
+.roman-seal {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.26em;
+  color: var(--accent-seal);
+  margin-bottom: 0.5rem;
+}
+
+.cover-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--accent-seal);
+  margin: 1.1rem 0 1.25rem;
+}
+
+.cover-epigraph {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--ink-secondary);
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent-gold);
+  margin: 0 0 1.6rem;
+}
+
+.milestone-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.milestone-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.milestone-num {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-seal);
+  letter-spacing: 0.04em;
+}
+
+.milestone-label {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Spread 5 Editorial Feature Quote Box */
+.editorial-vow-box {
+  background: var(--bg-mat);
+  border: 1px solid hsla(34, 32%, 70%, 0.52);
+  border-left: 3px solid var(--accent-seal);
+  padding: 1.5rem 1.65rem 1.45rem;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px -10px hsla(22, 25%, 18%, 0.1);
+  position: relative;
+}
+
+.vow-quote-mark {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: hsla(10, 48%, 44%, 0.28);
+  margin-bottom: -0.35rem;
+  user-select: none;
+}
+
+.vow-quote-text {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.vow-quote-foot {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  margin-top: 1.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+  text-align: right;
+}
+
+/* ==========================================================================
+   Archival Passe-Partout Photo Frames (Zero Face Cropping)
+   ========================================================================== */
+
+.page-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.95rem;
+  min-height: 0;
+}
+
+.photo-mat {
+  background: var(--bg-mat);
+  padding: 9px;
+  border: 1px solid hsla(34, 30%, 72%, 0.5);
+  box-shadow: var(--shadow-photo);
+  border-radius: 3px;
+  position: relative;
+  cursor: zoom-in;
+  transition: transform 0.28s var(--ease-out-quart), box-shadow 0.28s var(--ease-out-quart);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.photo-mat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-photo-hover);
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: hsl(34, 20%, 92%);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-quart);
+}
+
+.photo-mat:hover .photo-frame img {
+  transform: scale(1.022);
+}
+
+.zoom-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: hsla(22, 24%, 14%, 0.66);
+  color: #FBF8F3;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.52rem;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.photo-mat:hover .zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Calibrated Aspect Ratios matching each photo's true geometry */
+.ratio-3-2 { aspect-ratio: 3 / 2; }
+.ratio-4-3 { aspect-ratio: 4 / 3; }
+.ratio-wide { aspect-ratio: 2000 / 1157; }
+.ratio-3-4 { aspect-ratio: 3 / 4; }
+.ratio-4-5 { aspect-ratio: 1653 / 2000; }
+.ratio-2-3 { aspect-ratio: 2 / 3; }
+
+.photo-mat.mat-3-4 { max-width: 335px; }
+.photo-mat.mat-4-5 { max-width: 350px; }
+.photo-mat.mat-2-3 { max-width: 315px; }
+.photo-mat.mat-portrait-compact { max-width: 292px; }
+.photo-mat.mat-2-3-compact { max-width: 272px; }
+
+/* Dual Photo Duo Layout (Spread 7 Coastal Duo) */
+.coastal-duo-grid {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.coastal-duo-grid .photo-mat {
+  padding: 7px;
+  max-width: 100%;
+}
+
+.photo-caption-bar {
+  padding-top: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.photo-caption-text {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.photo-index-tag {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Spread 8: Epilogue Letterpress Cards (Her Message & His Reply)
+   ========================================================================== */
+
+.letter-card {
+  background: var(--bg-mat);
+  border: 1px solid hsla(34, 32%, 70%, 0.55);
+  padding: 1.65rem 1.75rem;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px -8px hsla(22, 25%, 18%, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.letter-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid hsla(35, 34%, 74%, 0.35);
+  pointer-events: none;
+}
+
+.letter-salutation {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.98;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+  margin: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.98em - 1px),
+    hsla(34, 30%, 74%, 0.32) calc(1.98em - 1px),
+    hsla(34, 30%, 74%, 0.32) 1.98em
+  );
+}
+
+.letter-signoff {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  gap: 0.75rem;
+}
+
+.letter-signature {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  letter-spacing: 0.08em;
+}
+
+/* Traditional Square Rosewood Keep-Sake Stamp */
+.cinnabar-stamp {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  border: 2px solid var(--accent-seal);
+  color: var(--accent-seal);
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  place-items: center;
+  border-radius: 3px;
+  transform: rotate(-3deg);
+  opacity: 0.9;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Reply Tone Switcher Pills */
+.tone-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.tone-label {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.tone-pill {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tone-pill:hover,
+.tone-pill.active {
+  background: var(--accent-seal-soft);
+  border-color: var(--accent-seal);
+  color: var(--accent-seal);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Book Spread Navigation Controls & Chapter Strip
+   ========================================================================== */
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: hsla(38, 45%, 98%, 0.92);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 6px 18px hsla(22, 25%, 16%, 0.12);
+  transition: all 0.22s var(--ease-out-quart);
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background: var(--accent-seal);
+  border-color: var(--accent-seal);
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.nav-prev {
+  left: -22px;
+}
+
+.nav-next {
+  right: -22px;
+}
+
+.chapter-nav-strip {
+  margin-top: 1.15rem;
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chapter-dot-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: hsla(34, 24%, 85%, 0.55);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out-quart);
+}
+
+.chapter-dot-btn:hover {
+  background: var(--bg-mat);
+  color: var(--ink-primary);
+}
+
+.chapter-dot-btn.active {
+  background: var(--bg-mat);
+  border-color: var(--accent-seal);
+  color: var(--accent-seal);
+  font-weight: 700;
+  box-shadow: 0 2px 8px hsla(10, 48%, 35%, 0.12);
+}
+
+/* ==========================================================================
+   Scroll Mode (长卷阅览) — All Spreads Vertically Flowing
+   ========================================================================== */
+
+body[data-view="scroll"] .nav-arrow,
+body[data-view="scroll"] .chapter-nav-strip {
+  display: none;
+}
+
+body[data-view="scroll"] .hardcover-frame {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+body[data-view="scroll"] .pages-stack {
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  overflow: visible;
+}
+
+body[data-view="scroll"] .pages-stack::after {
+  display: none;
+}
+
+body[data-view="scroll"] .book-spread {
+  display: grid;
+  border-radius: 8px;
+  box-shadow: var(--shadow-book);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ==========================================================================
+   Gallery Mode (光影照片墙 — All 14 Memories Contact Sheet)
+   ========================================================================== */
+
+.gallery-stage {
+  display: none;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+body[data-view="gallery"] .book-stage {
+  display: none;
+}
+
+body[data-view="gallery"] .gallery-stage {
+  display: block;
+  animation: spreadFadeIn 0.35s var(--ease-out-quart);
+}
+
+.gallery-intro {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.gallery-intro h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  margin: 0.25rem 0 0.4rem;
+  letter-spacing: 0.06em;
+}
+
+.gallery-intro p {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.gallery-masonry {
+  columns: 3 300px;
+  column-gap: 1.25rem;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  background: var(--bg-mat);
+  padding: 10px 10px 12px;
+  border: 1px solid hsla(34, 30%, 72%, 0.55);
+  border-radius: 4px;
+  box-shadow: var(--shadow-photo);
+  cursor: zoom-in;
+  transition: transform 0.25s var(--ease-out-quart), box-shadow 0.25s var(--ease-out-quart);
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-photo-hover);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.gallery-item-meta {
+  padding-top: 0.6rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gallery-item-chapter {
+  font-size: 0.72rem;
+  color: var(--accent-seal);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.gallery-item-caption {
+  font-family: var(--font-serif);
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  margin: 0.25rem 0 0;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Full-Resolution Darkroom Lightbox Modal
+   ========================================================================== */
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: hsla(20, 18%, 10%, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.lightbox-backdrop.open {
+  display: flex;
+  animation: spreadFadeIn 0.22s ease;
+}
+
+.lightbox-topbar {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: hsl(36, 25%, 86%);
+  margin-bottom: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.lightbox-close {
+  appearance: none;
+  border: 1px solid hsla(36, 25%, 86%, 0.3);
+  background: hsla(20, 15%, 18%, 0.7);
+  color: #FBF8F3;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--accent-seal);
+  border-color: var(--accent-seal);
+}
+
+.lightbox-main {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  border: 6px solid #FBF8F3;
+}
+
+.lb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid hsla(36, 25%, 86%, 0.3);
+  background: hsla(20, 15%, 18%, 0.72);
+  color: #FBF8F3;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-arrow:hover {
+  background: var(--accent-seal);
+  border-color: var(--accent-seal);
+}
+
+.lb-prev { left: 0.5rem; }
+.lb-next { right: 0.5rem; }
+
+.lightbox-caption-box {
+  margin-top: 0.85rem;
+  text-align: center;
+  max-width: 680px;
+}
+
+.lightbox-chapter {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: hsl(35, 48%, 74%);
+  margin-bottom: 0.25rem;
+}
+
+.lightbox-caption {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: #FBF8F3;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Responsive Design (Tablet & Mobile / WeChat In-App Browser Viewports)
+   ========================================================================== */
+
+.brand-row-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.btn-mobile-more {
+  display: none;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-mat);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.62rem;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mobile-page-bar {
+  display: none;
+  width: 100%;
+  margin-top: 0.95rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: var(--bg-mat);
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 4px 14px hsla(22, 24%, 16%, 0.08);
+}
+
+.btn-mobile-turn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-mobile-turn.btn-mobile-turn-primary {
+  background: var(--accent-seal);
+  border-color: var(--accent-seal);
+  color: #FBF8F3;
+}
+
+.btn-mobile-turn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mobile-page-indicator {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 920px) {
+  .pages-stack::after {
+    display: none;
+  }
+
+  .book-spread {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .book-page {
+    padding: 1.45rem 1.3rem;
+  }
+
+  .book-page.page-left {
+    border-right: none;
+    border-bottom: 1px dashed var(--border-strong);
+  }
+
+  .nav-arrow {
+    display: none;
+  }
+
+  body[data-view="book"] .mobile-page-bar {
+    display: flex;
+  }
+
+  .chapter-nav-strip {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chapter-dot-btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .top-header {
+    padding: 0.5rem 0.85rem;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .brand-row-mobile {
+    width: 100%;
+  }
+
+  .btn-mobile-more {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mode-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mode-tab {
+    padding: 0.34rem 0.4rem;
+    font-size: 0.76rem;
+    text-align: center;
+  }
+
+  .header-actions {
+    display: none;
+    width: 100%;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--border-hairline);
+    justify-content: center;
+  }
+
+  .header-actions.mobile-open {
+    display: flex;
+  }
+
+  .btn-action {
+    padding: 0.34rem 0.62rem;
+    font-size: 0.74rem;
+  }
+
+  .book-stage {
+    padding: 0.75rem 0.65rem calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cover-main-title {
+    font-size: 1.68rem;
+  }
+
+  .spread-title {
+    font-size: 1.26rem;
+  }
+
+  .coastal-duo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Print & High-Resolution PDF Photobook Layout (A4 Landscape Spreads)
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FBF8F3 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body::before,
+  .pages-stack::after,
+  .top-header,
+  .edit-banner,
+  .nav-arrow,
+  .mobile-page-bar,
+  .chapter-nav-strip,
+  .gallery-stage,
+  .lightbox-backdrop,
+  .tone-switcher,
+  .zoom-hint {
+    display: none !important;
+  }
+
+  .book-stage {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .book-viewport,
+  .hardcover-frame,
+  .pages-stack {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .book-spread,
+  .book-spread * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .book-spread {
+    opacity: 1 !important;
+    transform: none !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    min-height: 210mm !important;
+    max-height: 210mm !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    background: #FBF8F3 !important;
+    position: relative !important;
+  }
+
+  .book-spread:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .book-page {
+    height: 210mm !important;
+    padding: 13mm 15mm 11mm !important;
+    overflow: hidden !important;
+  }
+
+  .book-page.page-left {
+    border-right: 0.4mm solid #DFD3C3 !important;
+    border-bottom: none !important;
+  }
+
+  .photo-mat.mat-3-4 { max-width: 78mm !important; }
+  .photo-mat.mat-4-5 { max-width: 82mm !important; }
+  .photo-mat.mat-2-3 { max-width: 72mm !important; }
+  .photo-mat.mat-portrait-compact { max-width: 65mm !important; }
+  .photo-mat.mat-2-3-compact { max-width: 61mm !important; }
+
+  .letter-card {
+    padding: 1.2rem 1.35rem !important;
+  }
+
+  .letter-body {
+    font-size: 0.88rem !important;
+    line-height: 1.88 !important;
+  }
+}

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>并肩与偏爱 · 我们的六年 — 六周年回忆手册</title>
+  <meta name="description" content="一晃相伴第六年，日子平淡却踏实——收录十三帧珍藏光影与六周年温情书信。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="并肩与偏爱 · 我们的六年（六周年回忆手册）" />
+  <meta property="og:description" content="日子平淡却踏实，与你有关，皆是浪漫。点击翻阅我们的六年光影与书信。" />
+  <meta property="og:image" content="photos/cover_thumb.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23A73D35'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23FBF8F3' stroke-opacity='0.4' stroke-width='1.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23FBF8F3' font-family='Georgia,serif' font-weight='700' font-size='22'%3EVI%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body data-view="book">
+  <!-- Hidden first thumbnail for WeChat in-app link preview -->
+  <div style="display:none;" aria-hidden="true">
+    <img src="photos/cover_thumb.jpg" alt="并肩与偏爱 · 我们的六年" />
+  </div>
+
+  <!-- Top Editorial Toolbar -->
+  <header class="top-header" id="booklet-header">
+    <div class="header-inner">
+      <div class="brand-row-mobile">
+        <div class="brand-mark">
+          <span class="wax-monogram" aria-hidden="true">VI</span>
+          <div class="brand-titles">
+            <p class="brand-title-main">并肩与偏爱 · 六周年回忆手册</p>
+            <span class="brand-subtitle">SIXTH ANNIVERSARY KEEPSAKE · 13 MEMORIES</span>
+          </div>
+        </div>
+        <button type="button" class="btn-mobile-more" id="btn-mobile-more" aria-expanded="false" aria-controls="header-actions-group">更多 ▾</button>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="画册阅读模式">
+        <button type="button" class="mode-tab active" id="tab-mode-book" role="tab" aria-selected="true" data-mode="book">📖 翻页画册</button>
+        <button type="button" class="mode-tab" id="tab-mode-scroll" role="tab" aria-selected="false" data-mode="scroll">📜 长卷阅览</button>
+        <button type="button" class="mode-tab" id="tab-mode-gallery" role="tab" aria-selected="false" data-mode="gallery">🖼️ 光影照片墙</button>
+      </nav>
+
+      <div class="header-actions" id="header-actions-group">
+        <button type="button" class="btn-action" id="btn-toggle-edit" title="点击修改画册中的任意标题、配文或回信">✎ 编辑文字</button>
+        <button type="button" class="btn-action" id="btn-print-book" title="打印或将当前修改后的画册导出为 PDF">🖨️ 打印</button>
+        <a class="btn-action" id="btn-download-offline" data-server-only href="downloads/six-year-memory-book-offline.html" download="六周年回忆手册_珍藏版.html" title="下载包含全部照片的单个离线网页文件">⬇ 离线网页版</a>
+        <a class="btn-action btn-primary" id="btn-download-pdf" data-server-only href="downloads/six-year-memory-book.pdf" download="六周年回忆手册.pdf" title="下载高清排版 A4 横版纪念画册 PDF">⬇ 下载 PDF 纪念册</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Edit Mode Helper Banner -->
+  <div class="edit-banner" id="edit-helper-banner" role="status">
+    <span>✎ 已开启文字编辑模式：直接点击页面上的虚线框文字即可修改称呼、日期或寄语（自动保存在本地）。</span>
+    <button type="button" class="btn-text-link" id="btn-reset-edits">恢复默认文案</button>
+  </div>
+
+  <!-- Main Open-Book Stage -->
+  <main class="book-stage" id="main-book-stage">
+    <div class="book-viewport">
+      <button type="button" class="nav-arrow nav-prev" id="btn-prev-spread" aria-label="上一页">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <div class="hardcover-frame">
+        <div class="pages-stack">
+
+          <!-- ================================================================
+               SPREAD 0 (Pages 01 - 02): 扉页与白纱封面
+               ================================================================ -->
+          <section class="book-spread active" id="spread-0" aria-label="封面与扉页">
+            <div class="book-page page-left page-tinted">
+              <div class="page-running-head">
+                <span>SIXTH ANNIVERSARY</span>
+                <span>YEAR I — YEAR VI</span>
+              </div>
+
+              <div class="cover-frontispiece">
+                <div class="roman-seal" data-editable data-edit-id="cover-seal">CHAPTER OF SIX YEARS · 2020 — 2026</div>
+                <h1 class="cover-main-title" data-editable data-edit-id="cover-title">并肩与偏爱<br />我们的六年</h1>
+                <div class="cover-divider"></div>
+                <blockquote class="cover-epigraph" data-editable data-edit-id="cover-epigraph">
+                  日子平淡却踏实，与你有关，皆是浪漫。<br />
+                  谢谢你一路的温柔陪伴，未来的每一个春夏秋冬，<br />
+                  我们继续并肩，把往后的每一天都过得温暖安心。
+                </blockquote>
+
+                <div class="milestone-row">
+                  <div class="milestone-item">
+                    <span class="milestone-num" data-editable data-edit-id="mile-1-num">06 载</span>
+                    <span class="milestone-label">寒暑相伴同行</span>
+                  </div>
+                  <div class="milestone-item">
+                    <span class="milestone-num" data-editable data-edit-id="mile-2-num">2190+</span>
+                    <span class="milestone-label">朝夕温暖相守</span>
+                  </div>
+                  <div class="milestone-item">
+                    <span class="milestone-num" data-editable data-edit-id="mile-3-num">100%</span>
+                    <span class="milestone-label">只给你的偏爱</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="page-folio">
+                <span>序 · 扉页</span>
+                <span>01</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right">
+              <div class="page-running-head">
+                <span>FOREVER &amp; ALWAYS</span>
+                <span>OUR VOW</span>
+              </div>
+
+              <div class="page-body">
+                <figure class="photo-mat" data-photo-index="0" data-photo-chapter="封面 · 白纱与誓言" data-caption-ref="cap-photo-0">
+                  <div class="photo-frame ratio-3-2">
+                    <img src="photos/71717.jpeg" alt="绿意与阳光下的白纱婚纱照，两人额头轻抵微笑" style="object-position: 54% 32%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-0">白纱拂过微风，额头相抵的那一刻，往后余生便有了最笃定的答案。</p>
+                    <span class="photo-index-tag">No. 01</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>02</span>
+                <span>白纱与誓言</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SPREAD 1 (Pages 03 - 04): 壹 · 烟火与玫瑰
+               ================================================================ -->
+          <section class="book-spread" id="spread-1" aria-label="第一章：烟火与玫瑰">
+            <div class="book-page page-left">
+              <div class="page-running-head">
+                <span>CHAPTER I</span>
+                <span>EVERYDAY TENDERNESS</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">第一章 · 烟火与玫瑰</div>
+                  <h2 class="spread-title" data-editable data-edit-id="ch1-title">藏在寻常日子里的心动</h2>
+                </div>
+
+                <figure class="photo-mat mat-portrait-compact" data-photo-index="1" data-photo-chapter="第一章 · 烟火与玫瑰" data-caption-ref="cap-photo-1">
+                  <div class="photo-frame ratio-3-4">
+                    <img src="photos/57426.jpeg" alt="两人挨坐在一起的亲昵日常自拍" style="object-position: 50% 56%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-1">镜头拉得很近，青涩却又无比亲昵——只要坐在你身边，连发呆都是开心的。</p>
+                    <span class="photo-index-tag">No. 02</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>壹 · 亲昵日常</span>
+                <span>03</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right">
+              <div class="page-running-head">
+                <span>ROSES &amp; CELEBRATION</span>
+                <span>PRICELESS TEAM</span>
+              </div>
+
+              <div class="page-body">
+                <figure class="photo-mat mat-portrait-compact" data-photo-index="2" data-photo-chapter="第一章 · 烟火与玫瑰" data-caption-ref="cap-photo-2">
+                  <div class="photo-frame ratio-3-4">
+                    <img src="photos/806.jpeg" alt="餐厅红格桌布前手捧鲜艳红玫瑰的庆祝合照" style="object-position: 50% 50%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-2">红格桌布前的一束红玫瑰与“生日快乐”，把平凡岁月过出专属的甜。</p>
+                    <span class="photo-index-tag">No. 03</span>
+                  </figcaption>
+                </figure>
+
+                <p class="spread-prose" data-editable data-edit-id="ch1-prose">
+                  一顿热气腾腾的饭菜，一束捧在怀里的红玫瑰。所谓偏爱，就是无论走过多少年，在我心里你依然值得所有的仪式感。
+                </p>
+              </div>
+
+              <div class="page-folio">
+                <span>04</span>
+                <span>花束与笑意</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SPREAD 2 (Pages 05 - 06): 贰 · 晚风与霓虹
+               ================================================================ -->
+          <section class="book-spread" id="spread-2" aria-label="第二章：晚风与霓虹">
+            <div class="book-page page-left">
+              <div class="page-running-head">
+                <span>CHAPTER II</span>
+                <span>CITY LIGHTS AT DUSK</span>
+              </div>
+
+              <div class="page-body">
+                <figure class="photo-mat mat-2-3" data-photo-index="3" data-photo-chapter="第二章 · 晚风与霓虹" data-caption-ref="cap-photo-3">
+                  <div class="photo-frame ratio-2-3">
+                    <img src="photos/61487.jpeg" alt="夜晚城市天桥上两人十指紧扣走下台阶" style="object-position: 46% 45%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-3">身后是万家灯火与璀璨高楼，微晃的快门定格住十指紧扣的步伐。</p>
+                    <span class="photo-index-tag">No. 04</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>贰 · 十指紧扣</span>
+                <span>05</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right">
+              <div class="page-running-head">
+                <span>HAND IN HAND</span>
+                <span>NIGHT BREEZE</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">第二章 · 晚风与霓虹</div>
+                  <h2 class="spread-title" data-editable data-edit-id="ch2-title">牵手走过城市的万家灯火</h2>
+                </div>
+
+                <figure class="photo-mat" data-photo-index="4" data-photo-chapter="第二章 · 晚风与霓虹" data-caption-ref="cap-photo-4">
+                  <div class="photo-frame ratio-3-2">
+                    <img src="photos/61443.jpeg" alt="夜晚街头霓虹光斑下两人的温暖合照" style="object-position: 50% 36%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-4">街头霓虹化作温柔的星河，白衬衫与蝴蝶结，是我们并肩微笑的默契。</p>
+                    <span class="photo-index-tag">No. 05</span>
+                  </figcaption>
+                </figure>
+
+                <p class="spread-prose" data-editable data-edit-id="ch2-prose">
+                  只要牵着你的手，哪怕只是晚饭后漫无目的地散步，喧嚣的车水马龙也变成了最温柔浪漫的背景音。
+                </p>
+              </div>
+
+              <div class="page-folio">
+                <span>06</span>
+                <span>夜色同游</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SPREAD 3 (Pages 07 - 08): 叁 · 河畔与眼眸
+               ================================================================ -->
+          <section class="book-spread" id="spread-3" aria-label="第三章：河畔与眼眸">
+            <div class="book-page page-left">
+              <div class="page-running-head">
+                <span>CHAPTER III</span>
+                <span>RIVERSIDE REFLECTIONS</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">第三章 · 河畔与眼眸</div>
+                  <h2 class="spread-title" data-editable data-edit-id="ch3-title">你看万千灯火，我眼里只有你</h2>
+                </div>
+
+                <figure class="photo-mat" data-photo-index="5" data-photo-chapter="第三章 · 河畔与眼眸" data-caption-ref="cap-photo-5">
+                  <div class="photo-frame ratio-wide">
+                    <img src="photos/61387.jpeg" alt="夜晚河畔暖红树影与水中倒影旁两人的依偎合照" style="object-position: 50% 38%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-5">河水映着满树暖红灯影与“LOVE”字样，你捧着饮品靠在身旁，晚风都是甜的。</p>
+                    <span class="photo-index-tag">No. 06</span>
+                  </figcaption>
+                </figure>
+
+                <p class="spread-prose" data-editable data-edit-id="ch3-prose">
+                  最踏实的幸福从不需要惊天动地，不过是河畔吹风时你在左、我在右，转身就能看见彼此眼里的光。
+                </p>
+              </div>
+
+              <div class="page-folio">
+                <span>叁 · 河岸灯影</span>
+                <span>07</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right">
+              <div class="page-running-head">
+                <span>THROUGH MY LENS</span>
+                <span>MY FAVORITE VIEW</span>
+              </div>
+
+              <div class="page-body">
+                <figure class="photo-mat mat-2-3" data-photo-index="6" data-photo-chapter="第三章 · 河畔与眼眸" data-caption-ref="cap-photo-6">
+                  <div class="photo-frame ratio-2-3">
+                    <img src="photos/61388.jpeg" alt="她倚靠在河畔栏杆边温柔回眸的单人肖像" style="object-position: 62% 38%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-6">镜头从不会说谎——整条河岸的霓虹再美，我最偏爱的风景始终是回眸望向我的你。</p>
+                    <span class="photo-index-tag">No. 07</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>08</span>
+                <span>镜头里的偏爱</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SPREAD 4 (Pages 09 - 10): 肆 · 山川与古巷
+               ================================================================ -->
+          <section class="book-spread" id="spread-4" aria-label="第四章：山川与古巷">
+            <div class="book-page page-left">
+              <div class="page-running-head">
+                <span>CHAPTER IV</span>
+                <span>JOURNEYS TOGETHER</span>
+              </div>
+
+              <div class="page-body">
+                <figure class="photo-mat mat-4-5" data-photo-index="7" data-photo-chapter="第四章 · 山川与古巷" data-caption-ref="cap-photo-7">
+                  <div class="photo-frame ratio-4-5">
+                    <img src="photos/61429.jpeg" alt="乐山大佛脚下两人戴着口罩四手合拢比心" style="object-position: 50% 50%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-7">乐山大佛见证的旅途，隔着口罩也藏不住弯弯笑眼，两双手合在一起便是一颗完整的心。</p>
+                    <span class="photo-index-tag">No. 08</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>肆 · 山川同心</span>
+                <span>09</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right">
+              <div class="page-running-head">
+                <span>OLD STREET MEMORIES</span>
+                <span>CHILDLIKE JOY</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">第四章 · 步履相随</div>
+                  <h2 class="spread-title" data-editable data-edit-id="ch4-title">人间烟火处，陪你看遍欢喜</h2>
+                </div>
+
+                <figure class="photo-mat mat-2-3-compact" data-photo-index="8" data-photo-chapter="第四章 · 山川与古巷" data-caption-ref="cap-photo-8">
+                  <div class="photo-frame ratio-2-3">
+                    <img src="photos/61409.jpeg" alt="古巷传统雕花屋檐下，她指着彩色棉花糖气球，他在身旁陪伴" style="object-position: 50% 56%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-8">古巷檐下你指着五彩斑斓的气球，我在身侧顺着你指尖望去——在我这里，你永远可以做快乐的小女孩。</p>
+                    <span class="photo-index-tag">No. 09</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>10</span>
+                <span>古巷拾趣</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SPREAD 5 (Pages 11 - 12): 伍 · 依靠与并肩
+               ================================================================ -->
+          <section class="book-spread" id="spread-5" aria-label="第五章：依靠与并肩">
+            <div class="book-page page-left page-tinted">
+              <div class="page-running-head">
+                <span>CHAPTER V</span>
+                <span>LEAN ON EACH OTHER</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">第五章 · 依靠与并肩</div>
+                  <h2 class="spread-title" data-editable data-edit-id="ch5-title">做你最安心的肩膀</h2>
+                </div>
+
+                <div class="editorial-vow-box">
+                  <span class="vow-quote-mark" aria-hidden="true">“</span>
+                  <p class="vow-quote-text" data-editable data-edit-id="ch5-prose">
+                    你说谢谢我撑起家里的大半；可正是因为身后有你稳稳的拥抱，我向前走出的每一步才如此笃定、有奔头。<br /><br />
+                    平平淡淡的岁月里，家从来不是一个人扛起的，而是我们互为软肋、也互为彼此最温暖的铠甲。
+                  </p>
+                  <div class="vow-quote-foot" data-editable data-edit-id="ch5-foot">—— 致六年如一日的信任与相守</div>
+                </div>
+              </div>
+
+              <div class="page-folio">
+                <span>伍 · 互为铠甲</span>
+                <span>11</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right">
+              <div class="page-running-head">
+                <span>WARM EMBRACE</span>
+                <span>AUTUMN REEDS</span>
+              </div>
+
+              <div class="page-body">
+                <figure class="photo-mat" data-photo-index="9" data-photo-chapter="第五章 · 依靠与并肩" data-caption-ref="cap-photo-9">
+                  <div class="photo-frame ratio-3-2">
+                    <img src="photos/61567.jpeg" alt="涂鸦列车与秋日芦苇旁，她从身后温暖地环抱住他的肩膀" style="object-position: 50% 42%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-9">秋日芦苇与彩绘列车旁，你从身后环住我的肩膀，那份信任就是我最踏实的力量。</p>
+                    <span class="photo-index-tag">No. 10</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>12</span>
+                <span>温暖依靠</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SPREAD 6 (Pages 13 - 14): 陆 · 奔赴山海（蜈支洲岛）
+               ================================================================ -->
+          <section class="book-spread" id="spread-6" aria-label="第六章：奔赴山海">
+            <div class="book-page page-left">
+              <div class="page-running-head">
+                <span>CHAPTER VI</span>
+                <span>OCEAN &amp; SUNSET</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">第六章 · 奔赴山海</div>
+                  <h2 class="spread-title" data-editable data-edit-id="ch6-title">把海风、浪花与落日都装进记忆</h2>
+                </div>
+
+                <div class="coastal-duo-grid">
+                  <figure class="photo-mat" data-photo-index="10" data-photo-chapter="第六章 · 奔赴山海" data-caption-ref="cap-photo-11">
+                    <div class="photo-frame ratio-3-4">
+                      <img src="photos/IMG_1511.jpeg" alt="碧海阳光下的游船上，身穿粉绿潜水服的出海自拍" style="object-position: 50% 58%;" />
+                      <span class="zoom-hint">原图</span>
+                    </div>
+                    <figcaption class="photo-caption-bar">
+                      <p class="photo-caption-text" data-editable data-edit-id="cap-photo-11">乘风破浪，共潜蔚蓝</p>
+                      <span class="photo-index-tag">No. 11</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="photo-mat" data-photo-index="11" data-photo-chapter="第六章 · 奔赴山海" data-caption-ref="cap-photo-12">
+                    <div class="photo-frame ratio-4-3">
+                      <img src="photos/IMG_1519.jpeg" alt="落日余晖的海滩上，戴着草帽张开双臂拥抱大海的她" style="object-position: 40% 52%;" />
+                      <span class="zoom-hint">原图</span>
+                    </div>
+                    <figcaption class="photo-caption-bar">
+                      <p class="photo-caption-text" data-editable data-edit-id="cap-photo-12">落日海岸，拥抱海风与自由</p>
+                      <span class="photo-index-tag">No. 12</span>
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <p class="spread-prose" data-editable data-edit-id="ch6-prose">
+                  一起穿上潜水服潜入澄澈的大海，也陪你在温柔的黄昏海岸张开双臂，看橘粉色的晚霞铺满整片海湾。
+                </p>
+              </div>
+
+              <div class="page-folio">
+                <span>陆 · 碧海霞光</span>
+                <span>13</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right">
+              <div class="page-running-head">
+                <span>WUZHIZHOU ISLAND</span>
+                <span>ALL IS ROMANCE</span>
+              </div>
+
+              <div class="page-body">
+                <figure class="photo-mat" data-photo-index="12" data-photo-chapter="第六章 · 奔赴山海" data-caption-ref="cap-photo-13">
+                  <div class="photo-frame ratio-4-3">
+                    <img src="photos/IMG_1540.jpeg" alt="蜈支洲岛暮色沙滩上，草编心形背景墙与“与你有关，皆是浪漫”标语" style="object-position: 50% 54%;" />
+                    <span class="zoom-hint">点击查看原图</span>
+                  </div>
+                  <figcaption class="photo-caption-bar">
+                    <p class="photo-caption-text" data-editable data-edit-id="cap-photo-13">蜈支洲岛的紫粉色暮色里，沙滩旁那行字恰好替我说出了心底的话——“与你有关，皆是浪漫”。</p>
+                    <span class="photo-index-tag">No. 13</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="page-folio">
+                <span>14</span>
+                <span>与你有关，皆是浪漫</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SPREAD 7 (Pages 15 - 16): 终章 · 六周年书信与回音
+               ================================================================ -->
+          <section class="book-spread" id="spread-7" aria-label="终章：六周年书信与回信">
+            <div class="book-page page-left page-tinted">
+              <div class="page-running-head">
+                <span>EPILOGUE · HER WORDS</span>
+                <span>YEAR VI LETTER</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">终章 · 纸短情长</div>
+                  <h2 class="spread-title" data-editable data-edit-id="epilogue-left-title">第六年，你写给我的话</h2>
+                </div>
+
+                <article class="letter-card">
+                  <p class="letter-salutation" data-editable data-edit-id="epilogue-her-salutation">致相伴六年的你：</p>
+                  <p class="letter-body" data-editable data-edit-id="epilogue-her-letter">一晃我们相伴第六年啦，很庆幸一路有你包容、陪伴。日子平淡却踏实，谢谢你撑起家里的大半，也谢谢你一直偏爱我。未来的日子，我们继续并肩，好好相爱，慢慢把往后的每一天都过得温暖安心。</p>
+                  <div class="letter-signoff">
+                    <span class="letter-signature" data-editable data-edit-id="epilogue-her-sign">—— 珍藏于六周年 · 温暖的心意</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="page-folio">
+                <span>终章 · 她的心语</span>
+                <span>15</span>
+              </div>
+            </div>
+
+            <div class="book-page page-right page-tinted">
+              <div class="page-running-head">
+                <span>EPILOGUE · MY REPLY</span>
+                <span>TO MANY MORE YEARS</span>
+              </div>
+
+              <div class="page-body">
+                <div>
+                  <div class="chapter-tag">回音 · 岁岁长安</div>
+                  <h2 class="spread-title" data-editable data-edit-id="epilogue-right-title">我想对你说的话</h2>
+                </div>
+
+                <article class="letter-card">
+                  <p class="letter-salutation" data-editable data-edit-id="epilogue-his-salutation">致我最偏爱的你：</p>
+                  <p class="letter-body" data-editable data-edit-id="epilogue-his-reply">六周年快乐呀！能做你的依靠、把你照顾好、把你宠得开心安心，就是我这六年最骄傲的事。谢谢你一直在我身边，给了我最温柔的陪伴和归属感。以前偏爱你，以后只会更偏爱你。未来的路还很长，我们继续手牵着手，安心、快乐地一直相爱下去。</p>
+                  <div class="letter-signoff">
+                    <span class="letter-signature" data-editable data-edit-id="epilogue-his-sign">—— 永远偏爱你的伴侣 · 六周年纪念</span>
+                    <div class="cinnabar-stamp" aria-label="六年有你印章">
+                      <span>六</span><span>年</span>
+                      <span>有</span><span>你</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="page-folio">
+                <span>16</span>
+                <span>未完待续 · 来日方长</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <button type="button" class="nav-arrow nav-next" id="btn-next-spread" aria-label="下一页">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Thumb-Friendly Page Turn Bar (Shown on Phone / Tablet in Book Mode) -->
+    <div class="mobile-page-bar" id="mobile-page-bar" aria-label="手机端翻页控制">
+      <button type="button" class="btn-mobile-turn" id="btn-mobile-prev">← 上一章</button>
+      <span class="mobile-page-indicator" id="mobile-page-indicator">1 / 8 · 封面</span>
+      <button type="button" class="btn-mobile-turn btn-mobile-turn-primary" id="btn-mobile-next">下一章 →</button>
+    </div>
+
+    <!-- Bottom Chapter Jump Strip -->
+    <nav class="chapter-nav-strip" aria-label="章节快速跳转">
+      <button type="button" class="chapter-dot-btn active" id="nav-dot-0" data-spread-target="0" aria-current="true">封面 · 六载</button>
+      <button type="button" class="chapter-dot-btn" id="nav-dot-1" data-spread-target="1">壹 · 烟火与玫瑰</button>
+      <button type="button" class="chapter-dot-btn" id="nav-dot-2" data-spread-target="2">贰 · 晚风与霓虹</button>
+      <button type="button" class="chapter-dot-btn" id="nav-dot-3" data-spread-target="3">叁 · 河畔与眼眸</button>
+      <button type="button" class="chapter-dot-btn" id="nav-dot-4" data-spread-target="4">肆 · 山川与古巷</button>
+      <button type="button" class="chapter-dot-btn" id="nav-dot-5" data-spread-target="5">伍 · 依靠与并肩</button>
+      <button type="button" class="chapter-dot-btn" id="nav-dot-6" data-spread-target="6">陆 · 奔赴山海</button>
+      <button type="button" class="chapter-dot-btn" id="nav-dot-7" data-spread-target="7">终章 · 书信回音</button>
+    </nav>
+  </main>
+
+  <!-- Gallery Contact Sheet View (All 13 Photos) -->
+  <section class="gallery-stage" id="gallery-wall-stage" aria-label="十三帧光影照片墙">
+    <div class="gallery-intro">
+      <div class="roman-seal">THIRTEEN FRAMES OF SIX YEARS</div>
+      <h2>六载光影 · 十三帧珍藏瞬间</h2>
+      <p>点击任意一张照片，即可全屏细看高清原图与故事配文</p>
+    </div>
+    <div class="gallery-masonry" id="gallery-masonry-grid"></div>
+  </section>
+
+  <!-- Full-Resolution Darkroom Lightbox -->
+  <div class="lightbox-backdrop" id="photo-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="照片高清大图预览">
+    <div class="lightbox-topbar">
+      <span id="lightbox-counter">01 / 13</span>
+      <button type="button" class="lightbox-close" id="btn-lightbox-close">✕ 关闭大图 (Esc)</button>
+    </div>
+    <div class="lightbox-main">
+      <button type="button" class="lb-arrow lb-prev" id="btn-lightbox-prev" aria-label="上一张照片">‹</button>
+      <img class="lightbox-img" id="lightbox-image" src="" alt="" />
+      <button type="button" class="lb-arrow lb-next" id="btn-lightbox-next" aria-label="下一张照片">›</button>
+    </div>
+    <div class="lightbox-caption-box">
+      <div class="lightbox-chapter" id="lightbox-chapter"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
